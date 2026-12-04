@@ -59,11 +59,15 @@ describe("shared specification scenarios T1–T8", () => {
   });
 
   it("T7 rejects a duration over the 120-minute maximum", () => {
+    const snapshot = structuredClone(room.bookings);
     const result = check("15:00", "121");
 
     expect(result.available).toBe(false);
     expect(result.reasonCode).toBe("DURATION_INVALID");
-    expect(result.message).toContain("120 minutes");
+    expect(result.message).toBe(
+      "Duration cannot exceed 120 minutes; requested duration is 121 minutes."
+    );
+    expect(room.bookings).toEqual(snapshot);
   });
 
   it("T8 leaves fixed bookings unchanged across available and overlapping checks", () => {
