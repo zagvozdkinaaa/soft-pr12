@@ -51,8 +51,13 @@ export function validateAvailabilityInput(input: {
     return invalidDuration("Enter a whole-number duration greater than 0 and at most 120 minutes.");
   }
   const duration = Number(input.duration);
-  if (duration <= 0 || duration > MAX_BOOKING_MINUTES) {
+  if (duration <= 0) {
     return invalidDuration(`Duration must be greater than 0 and at most ${MAX_BOOKING_MINUTES} minutes.`);
+  }
+  if (duration > MAX_BOOKING_MINUTES) {
+    return invalidDuration(
+      `Duration cannot exceed ${MAX_BOOKING_MINUTES} minutes; requested duration is ${duration} minutes.`
+    );
   }
 
   const end = start + duration;
